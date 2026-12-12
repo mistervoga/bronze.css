@@ -58,12 +58,26 @@ func TestSpacingIsGeometric(t *testing.T) {
 	}
 }
 
+func TestBronzeGrid(t *testing.T) {
+	out := css()
+	base := ".bronze-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2-5)}"
+	split := ".bronze-grid{grid-template-columns:minmax(0," + num(B) + "fr) minmax(0,1fr)}"
+	md := "@media (min-width:" + num(uRem*math.Pow(B, 3.5)) + "rem){"
+	before, after, found := strings.Cut(out, md)
+	if !found || !strings.Contains(before, base) || !strings.HasPrefix(strings.TrimSpace(after), split) {
+		t.Fatal("bronze-grid must stack by default and split B to 1 at the bronze breakpoint")
+	}
+}
+
 func TestClassesAndVariants(t *testing.T) {
 	out := css()
 	for _, want := range []string{
 		`.p-2\.5{padding:var(--s-2-5)}`, `.md\:cols-b3{`, `.lg\:hidden{display:none}`,
 		`.stack-3{display:flex;flex-direction:column;gap:var(--s-3)}`, `.flow-2>*+*{margin-top:var(--s-2)}`,
 		`.text-3xl{font-size:var(--t-3xl)}`, `--t-3xl:3.302776rem;`, `.cols-b{display:grid;grid-template-columns:minmax(0,3.302776fr) minmax(0,1fr)}`,
+		`.cols-sidebar-end{display:grid;grid-template-columns:minmax(0,2.302776fr) minmax(0,1fr)}`,
+		`.md\:cols-sidebar-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.302776fr)}`,
+		`.lg\:cols-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--s-4-5)),1fr))}`,
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %s", want)
@@ -85,7 +99,7 @@ func TestClassesAndVariants(t *testing.T) {
 func TestMonochrome(t *testing.T) {
 	out := css()
 	for _, c := range regexp.MustCompile(`#[0-9a-fA-F]{3,6}\b`).FindAllString(out, -1) {
-		if c != "#fff" && c != "#000" && c != "#f5f5f5" {
+		if c != "#fcfcfc" && c != "#0a0a0a" && c != "#f5f5f5" {
 			t.Errorf("colour %s", c)
 		}
 	}

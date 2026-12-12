@@ -1,108 +1,353 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bronze.css</title>
-<link rel="stylesheet" href="bronze.css">
-</head>
-<body>
-<!-- Demo: only classes from bronze.css. Inline style only where a token itself is shown. -->
-<header class="bg-ink text-page">
-  <div class="container cluster-3 py-2">
-    <b class="text-lg">bronze.css</b>
-    <span class="text-sm">B = (3+√13)/2 = 3.302776 · everything in powers of B</span>
-  </div>
-</header>
-
-<main class="container flow-4 py-4">
-
-  <section class="cols-1 md:cols-b1 gap-x-4 gap-y-3 items-end">
-    <div class="flow-2">
-      <h1>One ratio, every measure</h1>
-      <p class="text-lg measure">Spacing is u·B<sup>k</sup>, font sizes are 1rem·B<sup>k/4</sup>, and columns, aspect ratios and breakpoints follow B as well. Nothing is chosen freely except the base unit u = 9px.</p>
-    </div>
-    <div class="flow-1 border-l pl-3">
-      <p class="text-sm uppercase">Derivation</p>
-      <p class="font-mono text-sm">h(3,0) = [3; 3, 3, …]</p>
-      <p class="font-mono text-sm">H<sub>p</sub>(3,0): 3, 10/3, 33/10, 109/33 …</p>
-      <p class="font-mono text-sm">B² = 3B + 1 · B = 3 + 1/B</p>
-    </div>
-  </section>
-
-  <section class="flow-3">
-    <h2>Spacing</h2>
-    <p class=" measure">Whole steps grow by B, half steps by √B. Step 2 is the base unit u.</p>
-    <div class="stack-1 font-mono text-sm tabular">
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-1</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-1)"></i><span>u/B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-1.5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-1-5)"></i><span>u/√B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-2</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-2)"></i><span>u</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-2.5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-2-5)"></i><span>u·√B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-3</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-3)"></i><span>u·B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-3.5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-3-5)"></i><span>u·B√B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-4</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-4)"></i><span>u·B²</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-4.5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-4-5)"></i><span>u·B²√B</span></div>
-      <div class="cluster-2"><span class="w-minor-2 nowrap">p-5</span><i class="bg-ink" style="height:var(--s-2);width:var(--s-5)"></i><span>u·B³</span></div>
-    </div>
-  </section>
-
-  <section class="flow-3">
-    <h2>Type</h2>
-    <div class="stack-2">
-      <p class="text-3xl leading-tight">text-3xl · B rem</p>
-      <p class="text-2xl leading-tight">text-2xl · B<sup>¾</sup> rem</p>
-      <p class="text-xl">text-xl · √B rem</p>
-      <p class="text-lg">text-lg · B<sup>¼</sup> rem</p>
-      <p class="text-base">text-base · 1 rem</p>
-      <p class="text-sm">text-sm · B<sup>−¼</sup> rem</p>
-      <p class="text-xs">text-xs · B<sup>−½</sup> rem</p>
-    </div>
-  </section>
-
-  <section class="flow-3">
-    <h2>Grids</h2>
-    <div class="flow-2 font-mono text-sm">
-      <p>cols-b · B : 1</p>
-      <div class="cols-b gap-2"><div class="bg-tint p-2">B</div><div class="bg-tint p-2">1</div></div>
-      <p>cols-b1 · (B−1) : 1</p>
-      <div class="cols-b1 gap-2"><div class="bg-tint p-2">B − 1</div><div class="bg-tint p-2">1</div></div>
-      <p>cols-b3 · (B−1) : 1 : 1</p>
-      <div class="cols-b3 gap-2"><div class="bg-tint p-2">B − 1</div><div class="bg-tint p-2">1</div><div class="bg-tint p-2">1</div></div>
-      <p>cols-3b · 1 : 1 : 1 : 1/B, since B = 3 + 1/B</p>
-      <div class="cols-3b gap-2"><div class="bg-tint p-2">1</div><div class="bg-tint p-2">1</div><div class="bg-tint p-2">1</div><div class="bg-tint p-2 truncate">1/B</div></div>
-      <p>cols-1 md:cols-2 lg:cols-4 · responsive</p>
-      <div class="cols-1 md:cols-2 lg:cols-4 gap-2"><div class="bg-tint p-2">a</div><div class="bg-tint p-2">b</div><div class="bg-tint p-2">c</div><div class="bg-tint p-2">d</div></div>
-    </div>
-  </section>
-
-  <section class="flow-3">
-    <h2>Aspect ratios</h2>
-    <div class="cols-1 md:cols-3 gap-3 items-end font-mono text-sm">
-      <div class="flow-1"><div class="aspect-b bg-tint"></div><p>aspect-b · B : 1</p></div>
-      <div class="flow-1"><div class="aspect-b1 bg-tint"></div><p>aspect-b1 · (B−1) : 1</p></div>
-      <div class="flow-1"><div class="aspect-sqrt-b bg-tint"></div><p>aspect-sqrt-b · √B : 1</p></div>
-    </div>
-  </section>
-
-  <section class="flow-3">
-    <h2>Building blocks</h2>
-    <div class="cols-1 md:cols-b1 gap-4">
-      <article class="flow-2 border-t pt-3">
-        <h3>stack · cluster · flow</h3>
-        <p><code class="font-mono">stack-N</code> stacks with gap N, <code class="font-mono">cluster-N</code> lines up in a wrapping row, <code class="font-mono">flow-N</code> puts space N between siblings.</p>
-        <div class="cluster-2 text-sm"><span class="border rounded-1 px-2 py-1">Quantifier</span><span class="border rounded-1 px-2 py-1">Context</span><span class="border rounded-1 px-2 py-1">Truth</span></div>
-      </article>
-      <aside class="flow-2 border-t pt-3">
-        <h3>Sidebar</h3>
-        <p class=" text-sm">This column takes 1 part of the <code class="font-mono">cols-b1</code> grid, the left one B − 1 parts.</p>
-        <p class="text-sm"><a href="#" class="underline">Underlined link</a></p>
-      </aside>
-    </div>
-  </section>
-
-  <footer class="border-t pt-3 text-sm">
-    <p>Generated with <code class="font-mono">go run ./gen -o bronze.css</code>.</p>
-  </footer>
-</main>
-</body>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fafbf8" />
+    <meta
+      name="description"
+      content="Weniger im Kopf. Mehr vom Tag. Entdecke Fokus, deinen digitalen Tagesplaner für das, was dir wirklich wichtig ist."
+    />
+    <title>Fokus — Mach Platz für das Wesentliche.</title>
+    <link rel="stylesheet" href="bronze.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+    <header
+      class="container navigation flex items-center justify-between gap-3"
+    >
+      <a
+        class="brand no-underline flex items-center gap-2"
+        href="#"
+        aria-label="Fokus Startseite"
+        ><span class="brand-symbol" aria-hidden="true">✳</span> fokus<span
+          class="brand-dot"
+          >.</span
+        ></a
+      >
+      <nav class="cluster-3" aria-label="Hauptnavigation">
+        <a href="#vorteile">Warum Fokus?</a
+        ><a href="#so-gehts">So funktioniert’s</a><a href="#fragen">Fragen</a>
+      </nav>
+      <a class="button button-small" href="#fokus-check">
+        Deinen Fokus finden <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <main id="inhalt">
+      <section
+        class="container hero grid items-center gap-3.5"
+        aria-labelledby="hero-title"
+      >
+        <div class="hero-copy stack-3">
+          <p class="eyebrow flex items-center gap-2">
+            DEIN TAG. MIT MEHR KLARHEIT.
+          </p>
+          <h1 id="hero-title">
+            Weniger im Kopf.<br /><span class="text-soft">Mehr vom Tag.</span>
+          </h1>
+          <p class="hero-description">
+            Aufgaben, Ideen, tausend offene Tabs. Fokus bringt Ruhe in deinen
+            Alltag — und Platz für das, was dir wirklich wichtig ist.
+          </p>
+          <div class="stack-2.5">
+            <a class="button button-primary" href="#fokus-check">
+              Finde deinen Fokus <span aria-hidden="true">↗</span>
+            </a>
+            <p class="microcopy">
+              Dein persönlicher Start in 60 Sekunden. Kostenlos.
+            </p>
+          </div>
+        </div>
+        <div class="product-scene" id="kennenlernen">
+          <div class="planner">
+            <div class="flex items-center justify-between planner-top">
+              <span class="mini-brand">✳ fokus.</span
+              ><span class="planner-avatar" aria-hidden="true">J</span>
+            </div>
+            <p class="planner-date">DEIN TAG. IN DEINEM TEMPO.</p>
+            <h2>Guten Morgen, Jules.</h2>
+            <p class="planner-subtitle">
+              Heute ist ein guter Tag für das Wesentliche.
+            </p>
+            <div class="week flex justify-between" aria-label="Beispielwoche">
+              <span>MO<b>12</b></span
+              ><span>DI<b>13</b></span
+              ><span class="active">MI<b>14</b></span
+              ><span>DO<b>15</b></span
+              ><span>FR<b>16</b></span>
+            </div>
+            <div class="flex justify-between items-center task-heading">
+              <h3>Deine großen Drei</h3>
+              <span>Heute</span>
+            </div>
+            <div class="stack-2">
+              <label class="task"
+                ><input type="checkbox" checked /><span
+                  class="checkmark"
+                  aria-hidden="true"
+                ></span
+                ><span class="task-name"
+                  >Den Tag mit Ruhe starten<small
+                    >FÜR DICH · 10 MIN</small
+                  ></span
+                ><span aria-hidden="true">↗</span></label
+              >
+              <label class="task"
+                ><input type="checkbox" /><span
+                  class="checkmark"
+                  aria-hidden="true"
+                ></span
+                ><span class="task-name"
+                  >Die eine wichtige Sache<small
+                    >DEEP WORK · 60 MIN</small
+                  ></span
+                ><span class="task-dot" aria-hidden="true"></span
+              ></label>
+              <label class="task"
+                ><input type="checkbox" /><span
+                  class="checkmark"
+                  aria-hidden="true"
+                ></span
+                ><span class="task-name"
+                  >Zeit an der frischen Luft<small
+                    >NEUE ENERGIE · 20 MIN</small
+                  ></span
+                ><span aria-hidden="true">↗</span></label
+              >
+            </div>
+            <div class="planner-bottom flex items-center gap-2">
+              <span aria-hidden="true">✳</span>
+              <p>
+                Du musst nicht alles schaffen.<br /><strong
+                  >Nur das Richtige für dich.</strong
+                >
+              </p>
+            </div>
+          </div>
+          <p class="preview-caption">
+            Dein Tag, auf das Wesentliche reduziert.<br /><span
+              >Probiere die Aufgaben aus.</span
+            >
+          </p>
+        </div>
+      </section>
+      <section class="manifesto container border-t" aria-label="Unser Ansatz">
+        <p>Für volle Kalender. Für große Ideen. <span>Und für dich.</span></p>
+        <span class="text-sm">WENIGER ORGANISIEREN. MEHR LEBEN.</span>
+      </section>
+      <section
+        class="container section-space"
+        id="vorteile"
+        aria-labelledby="benefits-title"
+      >
+        <div class="section-heading bronze-grid items-end">
+          <div class="stack-2.5">
+            <p class="eyebrow">ES DARF EINFACHER GEHEN.</p>
+            <h2 id="benefits-title">
+              Nicht mehr schaffen.<br /><span class="text-soft"
+                >Mehr vom Richtigen.</span
+              >
+            </h2>
+          </div>
+          <p class="muted">
+            Ein ruhiger Ort für alles, was sonst in deinem Kopf herumschwirrt.
+          </p>
+        </div>
+        <div class="benefits grid cols-1 md:cols-3 gap-3 mt-3.5">
+          <article class="benefit stack-2.5">
+            <span class="eyebrow muted">01 / KOPF FREI</span>
+            <h3>Raus aus dem<br />Gedankenkarussell.</h3>
+            <p>
+              Eine Idee, eine Aufgabe, ein Gedanke: Sammle alles an einem Ort.
+              Dein Kopf darf loslassen.
+            </p>
+          </article>
+          <article class="benefit stack-2.5">
+            <span class="eyebrow muted">02 / FOKUS FINDEN</span>
+            <h3>Das Wichtige<br />wird sichtbar.</h3>
+            <p>
+              Wähle deine drei Prioritäten für heute. Weniger auf der Liste,
+              mehr Aufmerksamkeit für jede einzelne.
+            </p>
+          </article>
+          <article class="benefit stack-2.5">
+            <span class="eyebrow muted">03 / GUTER FEIERABEND</span>
+            <h3>Mit einem guten<br />Gefühl abschalten.</h3>
+            <p>
+              Sieh, was du bewegt hast. Und nimm dir bewusst Zeit für das Leben
+              außerhalb deiner To-do-Liste.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="how-section" id="so-gehts">
+        <div class="container section-space">
+          <div class="flex justify-between items-end gap-3 how-heading">
+            <div class="stack-2.5">
+              <p class="eyebrow">KLEINER ANFANG. GUTER TAG.</p>
+              <h2>
+                Dein nächster Schritt?<br /><span class="text-soft"
+                  >Erstaunlich leicht.</span
+                >
+              </h2>
+            </div>
+            <p class="muted">
+              Kein neues System lernen.<br />Einfach bei dir anfangen.
+            </p>
+          </div>
+          <div class="grid cols-1 md:cols-3 gap-3 mt-3.5 steps">
+            <article>
+              <span>01</span>
+              <h3>Erzähl uns von deinem Alltag.</h3>
+              <p>Überlege kurz, wofür du heute mehr Raum möchtest.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Entdecke deinen Ansatz.</h3>
+              <p>
+                Du bekommst einen passenden Impuls, den du direkt ausprobieren
+                kannst.
+              </p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Mach den ersten kleinen Schritt.</h3>
+              <p>Starte mit einer Sache. Der perfekte Plan darf warten.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section
+        class="container section-space focus-check"
+        id="fokus-check"
+        aria-labelledby="check-title"
+      >
+        <div class="grid faq-grid gap-3.5">
+          <div class="stack-2.5">
+            <p class="eyebrow">DEIN FOKUS-CHECK</p>
+            <h2 id="check-title">
+              Ein kleiner Schritt.<br /><span class="text-soft"
+                >Für deinen Alltag.</span
+              >
+            </h2>
+            <p class="muted">
+              Wofür möchtest du heute mehr Raum: konzentriertes Arbeiten, einen
+              ruhigen Kopf oder Zeit für dich?
+            </p>
+            <p class="microcopy">
+              Behalte deine Antwort kurz im Kopf. Wähle anschließend den Impuls,
+              der dir gerade hilft.
+            </p>
+          </div>
+          <div class="check-options">
+            <p class="check-question">Was steht dir gerade im Weg?</p>
+            <details>
+              <summary>Zu viele Aufgaben auf einmal</summary>
+              <div class="check-tip stack-2.5">
+                <h3>Deine drei statt tausend Dinge.</h3>
+                <p>
+                  Schreibe alles auf, was dich beschäftigt. Wähle dann genau
+                  drei Dinge für morgen aus. Alles andere darf auf deiner Liste
+                  bleiben, ohne heute dran zu sein.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Ich lasse mich schnell ablenken</summary>
+              <div class="check-tip stack-2.5">
+                <h3>Ein kleiner Raum für deinen Fokus.</h3>
+                <p>
+                  Lege dein Handy außer Reichweite, schließe die übrigen Tabs
+                  und stelle dir einen Timer auf 20 Minuten. Widme diese Zeit
+                  einer einzigen Sache.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Ich weiß nicht, wo ich anfangen soll</summary>
+              <div class="check-tip stack-2.5">
+                <h3>Der Anfang darf winzig sein.</h3>
+                <p>
+                  Wähle eine Sache, die dir wichtig ist. Was wäre der kleinste
+                  nächste Schritt, der in fünf Minuten möglich ist? Genau damit
+                  fängst du an.
+                </p>
+              </div>
+            </details>
+            <p class="microcopy mt-2.5">
+              Keine Anmeldung. Keine Eingaben. Einfach ausprobieren.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="container section-space" id="fragen">
+        <div class="grid faq-grid gap-3.5">
+          <div class="stack-2.5">
+            <p class="eyebrow">NOCH EIN GEDANKE?</p>
+            <h2>
+              Gute Fragen.<br /><span class="text-soft">Klare Antworten.</span>
+            </h2>
+          </div>
+          <div>
+            <details>
+              <summary>Für wen ist Fokus gedacht?</summary>
+              <p>
+                Für Menschen mit vielen Ideen, Aufgaben und dem Wunsch nach mehr
+                Klarheit. Ob im Job, im Studium oder mitten im Alltag: Du
+                bestimmst, was wichtig ist.
+              </p>
+            </details>
+            <details>
+              <summary>Brauche ich dafür noch mehr Disziplin?</summary>
+              <p>
+                Fokus setzt auf kleine, machbare Schritte. Beginne mit einer
+                Priorität und passe deinen Tag an deine Energie an.
+              </p>
+            </details>
+            <details>
+              <summary>Was passiert beim Fokus-Check?</summary>
+              <p>
+                Du überlegst, wofür du mehr Raum möchtest, und öffnest den
+                Impuls, der zu deiner aktuellen Herausforderung passt. Alle
+                Inhalte sind direkt auf dieser Seite verfügbar.
+              </p>
+            </details>
+            <details>
+              <summary>Kann ich das Produkt schon nutzen?</summary>
+              <p>
+                Hier siehst du ein fiktives Produktkonzept. Die Aufgaben in der
+                Vorschau und der Fokus-Check lassen sich ausprobieren. Eine
+                vollständige Planer-App ist nicht angebunden.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="container">
+        <div class="closing text-center stack-3 items-center">
+          <p class="eyebrow">MEHR RAUM FÜR DAS, WAS ZÄHLT.</p>
+          <h2>
+            Ein klarer Kopf.<br /><span class="text-soft"
+              >Ein guter Anfang.</span
+            >
+          </h2>
+          <p>
+            Finde heraus, wie dein Alltag ein bisschen leichter werden kann.
+          </p>
+          <a class="button button-primary" href="#fokus-check">
+            Finde deinen Fokus <span aria-hidden="true">↗</span>
+          </a>
+          <p class="microcopy">
+            60 Sekunden. Ein passender Impuls. Dein erster Schritt.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="container flex justify-between items-center gap-3 py-3.5">
+      <a class="brand no-underline" href="#">✳ fokus.</a>
+      <p>Ein Konzept für einen klareren Alltag.</p>
+      <span class="prototype-badge">MOCKUP · MADE WITH BRONZE.CSS</span>
+    </footer>
+  </body>
 </html>

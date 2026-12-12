@@ -41,7 +41,7 @@ The logo shows the core idea. A rectangle with ratio B : 1 splits into **three s
 | You want to … | You need |
 |---|---|
 | **use bronze.css** | only the file `bronze.css` and a browser. No Go, no Node, no build tool. |
-| look at the demo | `index.html` and `bronze.css` in the same folder |
+| look at the demo | `index.html`, `bronze.css` and `styles.css` in the same folder |
 | **change and regenerate** the framework | [Go](https://go.dev/dl/) 1.21 or newer as well |
 
 **Browser support:** current Chrome, Edge, Firefox and Safari. The minimum versions are Chrome/Edge 108, Firefox 101 and Safari 15.4, because of `dvh`, `aspect-ratio` and `gap`.
@@ -58,9 +58,9 @@ The logo shows the core idea. A rectangle with ratio B : 1 splits into **three s
 3. **Use the classes:**
 
    ```html
-   <main class="container flow-3 py-4">
-     <h1>Hello</h1>
-     <p class="text-lg measure">Everything in the bronze ratio.</p>
+   <main class="bronze-grid">
+     <article>Main story</article>
+     <aside>Reading notes</aside>
    </main>
    ```
 
@@ -116,7 +116,9 @@ Open `bronze.css` in the repo, click **Raw** and save it with **Ctrl + S** (on a
 
 ### Step 2: Open the demo (optional)
 
-Double-click `index.html`. It runs straight in the browser; no server is needed. The demo shows every spacing step, font size, grid and aspect ratio.
+Double-click `index.html`. It runs straight in the browser; no server is needed. The demo is **Fokus**, a responsive landing page for a fictional daily planner, with sans-serif typography, a checkable product preview and a focus check built with native HTML details. No JavaScript is needed.
+
+Keep `bronze.css` and `styles.css` next to `index.html`. The page uses bronze.css utilities and spacing variables; `styles.css` adds the demo's visual design. The calls to action link to the focus check, whose tips and FAQ open with native HTML details. Task checkboxes work with CSS. There is no email form or data submission. Your own pages only need `bronze.css`.
 
 ### Step 3: Add it to your project
 
@@ -140,10 +142,10 @@ my-project/
 <body>
   <main class="container flow-4 py-4">
     <h1>My page</h1>
-    <section class="cols-1 md:cols-b1 gap-4">
+    <section class="bronze-grid">
       <article class="stack-2">
         <h2>Content</h2>
-        <p>Wide column: (B − 1) parts.</p>
+        <p>Main content: B parts.</p>
       </article>
       <aside class="bg-tint p-3 text-sm">Narrow column: 1 part.</aside>
     </section>
@@ -221,7 +223,7 @@ It is **mobile first**. `class="cols-1 md:cols-2 lg:cols-b3"` gives one column o
 
 ## Elements
 
-bronze.css is **black and white**. Only three colours exist: ink `#000`, page `#fff` and tint `#f5f5f5` for boxes. The font is the generic `sans-serif`.
+bronze.css is **black and white**. Only three colours exist: ink `#0a0a0a`, page `#fcfcfc` and tint `#f5f5f5` for boxes. The font is the generic `sans-serif`.
 
 Buttons, inputs and tables are styled with **typography only**, without fills, borders or radii:
 
@@ -243,8 +245,10 @@ Buttons, inputs and tables are styled with **typography only**, without fills, b
 | **Building blocks** | `stack-N`: column with gap. `cluster-N`: wrapping row. `flow-N`: space between siblings. `container`: centred, max ≈ 1071 px. `measure`: comfortable line length. | `stack-2` |
 | Display | `block inline inline-block flex inline-flex grid contents hidden` | `md:hidden` |
 | Flex | `flex-row flex-col flex-wrap flex-1 flex-none grow`, `items-*` and `self-*` (start center end baseline stretch), `justify-*` (start center end between around) | `flex items-center justify-between` |
-| Grid | `cols-1 … cols-6`, `span-1 … span-6`, `span-full`, `auto-fill`. Every `cols-*` class is a grid by itself. | `cols-3 gap-2` |
-| **Bronze grids** | `cols-b` B : 1, `cols-b-rev` 1 : B, `cols-b1` (B−1) : 1, `cols-b1-rev`, `cols-b3` (B−1) : 1 : 1, `cols-3b` 1 : 1 : 1 : 1/B | `cols-b1 gap-4` |
+| **Bronze grid** | Put `bronze-grid` on a parent with two children. They stack by default. From the `md` breakpoint the first gets B shares and the second gets one. The gap is included (step 2.5). | `bronze-grid` |
+| Grid utilities | `cols-1 … cols-6`, `span-1 … span-6`, `span-full`, `cols-auto` (also `auto-fill`) for as many columns as fit. Every `cols-*` class is a grid by itself. | `cols-3 gap-2` |
+| Sidebar | `cols-sidebar-start` puts the narrow column first. `cols-sidebar-end` puts it last. The wide column is about 2.3 times as wide. | `cols-1 md:cols-sidebar-end gap-2` |
+| Ratio utilities | `cols-b` B : 1, `cols-b-rev` 1 : B, `cols-b1` (B−1) : 1, `cols-b1-rev`, `cols-b3` (B−1) : 1 : 1, `cols-3b` 1 : 1 : 1 : 1/B | `cols-b1 gap-4` |
 | Width | `w-full w-auto`, `w-major` (B−1)/B, `w-minor` 1/B, `w-minor-2` 1/B² | `w-minor` |
 | Height | `h-full h-screen min-h-screen min-h-0 min-w-0` | `min-h-screen` |
 | Max width | `max-w-measure max-w-container max-w-none` | `max-w-measure` |
@@ -252,7 +256,7 @@ Buttons, inputs and tables are styled with **typography only**, without fills, b
 | Text | `text-xs … text-3xl`, `leading-*`, `text-left text-center text-right`, `font-normal font-bold font-mono font-sans`, `uppercase truncate nowrap tabular` | `text-sm font-mono` |
 | Position | `static relative absolute sticky top-0`, `overflow-auto overflow-hidden` | `sticky top-0` |
 | Colour | black and white only: `text-ink text-page`, `bg-ink bg-page`, plus `bg-tint`, the faint grey for boxes (`#f5f5f5`) | `bg-tint p-3` |
-| Border | `border border-t border-r border-b border-l border-0` (1px black), `rounded-0 rounded-1 rounded-2 rounded-full` | `border-t pt-3` |
+| Border | `border border-t border-r border-b border-l border-0` (1px ink), `rounded-0 rounded-1 rounded-2 rounded-full` | `border-t pt-3` |
 | Other | `underline no-underline sr-only` | `sr-only` |
 
 The `md:` and `lg:` prefixes exist for every layout, spacing, size and text class. Colours and borders have no prefixes.
@@ -261,7 +265,7 @@ The `md:` and `lg:` prefixes exist for every layout, spacing, size and text clas
 
 ```html
 <!-- Page with a sidebar, stacked on phones -->
-<div class="container cols-1 lg:cols-b1 gap-4 py-4">
+<div class="container bronze-grid py-4">
   <main class="flow-3">…</main>
   <aside class="border-l pl-3">…</aside>
 </div>
@@ -353,7 +357,8 @@ The output `ok  bronzecss/gen` means everything is fine. The tests check:
 ```
 bronze.css/
 ├── bronze.css        ← the framework (generated, do not edit by hand)
-├── index.html        ← demo
+├── index.html        ← Fokus landing page demo
+├── styles.css        ← demo design, built on bronze.css
 ├── logo.svg          ← logo
 ├── gen/
 │   ├── main.go       ← generator: derivation of B and all classes
