@@ -117,9 +117,7 @@ Open `bronze.css` in the repo, click **Raw** and save it with **Ctrl + S** (on a
 
 ### Step 2: Open the demo (optional)
 
-Or see the [live demo](https://mistervoga.github.io/bronze.css/). Double-click `index.html`. It runs straight in the browser; no server is needed. The demo is **Fokus**, a responsive landing page for a fictional daily planner, with sans-serif typography, a checkable product preview and a focus check built with native HTML details. No JavaScript is needed.
-
-Keep `bronze.css` and `styles.css` next to `index.html`. The page uses bronze.css utilities and spacing variables; `styles.css` adds the demo's visual design. The calls to action link to the focus check, whose tips and FAQ open with native HTML details. Task checkboxes work with CSS. There is no email form or data submission. Your own pages only need `bronze.css`.
+See bronze.css in action: **[Fokus, the live demo →](https://mistervoga.github.io/bronze.css/)**
 
 ### Step 3: Add it to your project
 
