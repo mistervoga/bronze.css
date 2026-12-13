@@ -29,6 +29,10 @@
   <a href="#license">License</a>
 </p>
 
+<p align="center">
+  <a href="https://mistervoga.github.io/bronze.css/"><img src="demo.png" alt="Fokus, the bronze.css demo page" width="800"></a>
+</p>
+
 ---
 
 ```
@@ -49,8 +53,13 @@ The logo shows the core idea. A rectangle with ratio B : 1 splits into **three s
 
 ## Quick start (60 seconds)
 
-1. **Download `bronze.css`** and put it in your project folder.
-2. **Link it in the `<head>` of your HTML file:**
+1. **Link it from the CDN in the `<head>` of your HTML file.** Nothing to download:
+
+   ```html
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mistervoga/bronze.css@1.1.0/bronze.css">
+   ```
+
+2. **Or download `bronze.css`**, put it in your project folder and link it locally:
 
    ```html
    <link rel="stylesheet" href="bronze.css">
@@ -71,7 +80,15 @@ Done.
 
 ### Step 1: Get the files
 
-Pick **one** of the three options.
+Pick **one** of the four options.
+
+**0) No files at all: use the CDN**
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mistervoga/bronze.css@1.1.0/bronze.css">
+```
+
+Then skip to [Step 2](#step-2-open-the-demo-optional).
 
 **a) Without Git: download the ZIP (easiest)**
 
