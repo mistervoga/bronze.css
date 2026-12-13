@@ -90,6 +90,11 @@ func esc(c string) string {
 
 type rule struct{ class, decl string }
 
+// The main column gets B shares of the width left after the gap.
+func bronzeColumns() string {
+	return "grid-template-columns:minmax(0," + num(B) + "fr) minmax(0,1fr)"
+}
+
 // utilities are emitted once plainly and once per breakpoint with a prefix.
 func utilities() []rule {
 	var r []rule
@@ -152,13 +157,19 @@ func utilities() []rule {
 	add("span-full", "grid-column:1/-1")
 	// bronze grids (each cols-* is itself a grid): B = 3 + 1/B, B² = 3B + 1
 	b1 := num(B - 1)
-	add("cols-b", "display:grid;grid-template-columns:minmax(0,"+num(B)+"fr) minmax(0,1fr)")        // B : 1
-	add("cols-b-rev", "display:grid;grid-template-columns:minmax(0,1fr) minmax(0,"+num(B)+"fr)")    // 1 : B
-	add("cols-b1", "display:grid;grid-template-columns:minmax(0,"+b1+"fr) minmax(0,1fr)")           // (B−1) : 1
-	add("cols-b1-rev", "display:grid;grid-template-columns:minmax(0,1fr) minmax(0,"+b1+"fr)")       // 1 : (B−1)
+	add("cols-b", "display:grid;"+bronzeColumns())                                               // B : 1
+	add("cols-b-rev", "display:grid;grid-template-columns:minmax(0,1fr) minmax(0,"+num(B)+"fr)") // 1 : B
+	sidebarEnd := "display:grid;grid-template-columns:minmax(0," + b1 + "fr) minmax(0,1fr)"
+	add("cols-b1", sidebarEnd)
+	add("cols-sidebar-end", sidebarEnd)
+	sidebarStart := "display:grid;grid-template-columns:minmax(0,1fr) minmax(0," + b1 + "fr)"
+	add("cols-b1-rev", sidebarStart)
+	add("cols-sidebar-start", sidebarStart)
 	add("cols-b3", "display:grid;grid-template-columns:minmax(0,"+b1+"fr) repeat(2,minmax(0,1fr))") // (B−1) : 1 : 1
 	add("cols-3b", "display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,"+pow(-1)+"fr)")
-	add("auto-fill", "display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--s-4-5)),1fr))")
+	autoColumns := "display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--s-4-5)),1fr))"
+	add("auto-fill", autoColumns)
+	add("cols-auto", autoColumns)
 
 	// sizes
 	add("w-full", "width:100%")
@@ -209,7 +220,7 @@ func utilities() []rule {
 	return r
 }
 
-// colour, border, radius and helper classes are not responsive.
+// Base classes emitted without breakpoint prefixes.
 func plain() []rule {
 	var r []rule
 	add := func(c, d string) { r = append(r, rule{c, d}) }
@@ -230,6 +241,7 @@ func plain() []rule {
 	add("underline", "text-decoration:underline;text-underline-offset:calc(1em / var(--b2) * 2)")
 	add("no-underline", "text-decoration:none")
 	add("sr-only", "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0")
+	add("bronze-grid", "display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2-5)")
 	add("container", "width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--s-2-5)")
 	add("measure", "max-width:var(--measure)")
 	return r
@@ -270,7 +282,7 @@ func write(w io.Writer) {
 		p("  --t-%s:%srem;\n", t.name, pow(t.exp))
 	}
 	p("  --sans:sans-serif;--mono:monospace;\n")
-	p("  --page:#fff;--ink:#000;--tint:#f5f5f5;\n  color-scheme:light;\n}\n\n")
+	p("  --page:#fcfcfc;--ink:#0a0a0a;--tint:#f5f5f5;\n  color-scheme:light;\n}\n\n")
 
 	// base
 	p("*,*::before,*::after{box-sizing:border-box}\n")
@@ -287,6 +299,7 @@ func write(w io.Writer) {
 	p("::placeholder{color:inherit;font-style:italic;opacity:1}\n")
 	p("table{border-collapse:collapse;width:100%%;font-variant-numeric:tabular-nums}\n")
 	p("th,td{text-align:left;vertical-align:baseline;padding:var(--s-1-5) var(--s-2-5) var(--s-1-5) 0}\n")
+	p("th:last-child,td:last-child{padding-right:0}\n")
 	p("th{font-weight:700}thead th{font-size:var(--t-sm);text-transform:uppercase;letter-spacing:calc(1em / var(--b3))}\n")
 	p("a{color:inherit}\n:focus-visible{outline:1px solid var(--ink);outline-offset:var(--s-1)}\n")
 	p("@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}\n\n")
@@ -306,6 +319,9 @@ func write(w io.Writer) {
 	}
 	for _, bp := range breakpoints {
 		p("\n@media (min-width:%srem){\n", num(uRem*math.Pow(B, bp.exp)))
+		if bp.name == "md" {
+			p(".bronze-grid{%s}\n", bronzeColumns())
+		}
 		for _, r := range u {
 			p(".%s{%s}\n", esc(bp.name+":"+r.class), r.decl)
 		}

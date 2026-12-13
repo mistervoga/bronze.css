@@ -24,7 +24,7 @@
   --t-2xl:2.449962rem;
   --t-3xl:3.302776rem;
   --sans:sans-serif;--mono:monospace;
-  --page:#fff;--ink:#000;--tint:#f5f5f5;
+  --page:#fcfcfc;--ink:#0a0a0a;--tint:#f5f5f5;
   color-scheme:light;
 }
 
@@ -41,6 +41,7 @@ input,select,textarea{width:100%;text-decoration:underline dotted;text-underline
 ::placeholder{color:inherit;font-style:italic;opacity:1}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{text-align:left;vertical-align:baseline;padding:var(--s-1-5) var(--s-2-5) var(--s-1-5) 0}
+th:last-child,td:last-child{padding-right:0}
 th{font-weight:700}thead th{font-size:var(--t-sm);text-transform:uppercase;letter-spacing:calc(1em / var(--b3))}
 a{color:inherit}
 :focus-visible{outline:1px solid var(--ink);outline-offset:var(--s-1)}
@@ -76,6 +77,7 @@ a{color:inherit}
 .underline{text-decoration:underline;text-underline-offset:calc(1em / var(--b2) * 2)}
 .no-underline{text-decoration:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bronze-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2-5)}
 .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--s-2-5)}
 .measure{max-width:var(--measure)}
 
@@ -321,10 +323,13 @@ a{color:inherit}
 .cols-b{display:grid;grid-template-columns:minmax(0,3.302776fr) minmax(0,1fr)}
 .cols-b-rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.302776fr)}
 .cols-b1{display:grid;grid-template-columns:minmax(0,2.302776fr) minmax(0,1fr)}
+.cols-sidebar-end{display:grid;grid-template-columns:minmax(0,2.302776fr) minmax(0,1fr)}
 .cols-b1-rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.302776fr)}
+.cols-sidebar-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.302776fr)}
 .cols-b3{display:grid;grid-template-columns:minmax(0,2.302776fr) repeat(2,minmax(0,1fr))}
 .cols-3b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,0.302776fr)}
 .auto-fill{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--s-4-5)),1fr))}
+.cols-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--s-4-5)),1fr))}
 .w-full{width:100%}
 .w-auto{width:auto}
 .w-major{width:calc(100% - 100% / var(--b))}
@@ -372,6 +377,7 @@ a{color:inherit}
 .overflow-hidden{overflow:hidden}
 
 @media (min-width:36.829793rem){
+.bronze-grid{grid-template-columns:minmax(0,3.302776fr) minmax(0,1fr)}
 .md\:m-0{margin:var(--s-0)}
 .md\:p-0{padding:var(--s-0)}
 .md\:mt-0{margin-top:var(--s-0)}
@@ -614,10 +620,13 @@ a{color:inherit}
 .md\:cols-b{display:grid;grid-template-columns:minmax(0,3.302776fr) minmax(0,1fr)}
 .md\:cols-b-rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.302776fr)}
 .md\:cols-b1{display:grid;grid-template-columns:minmax(0,2.302776fr) minmax(0,1fr)}
+.md\:cols-sidebar-end{display:grid;grid-template-columns:minmax(0,2.302776fr) minmax(0,1fr)}
 .md\:cols-b1-rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.302776fr)}
+.md\:cols-sidebar-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.302776fr)}
 .md\:cols-b3{display:grid;grid-template-columns:minmax(0,2.302776fr) repeat(2,minmax(0,1fr))}
 .md\:cols-3b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,0.302776fr)}
 .md\:auto-fill{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--s-4-5)),1fr))}
+.md\:cols-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--s-4-5)),1fr))}
 .md\:w-full{width:100%}
 .md\:w-auto{width:auto}
 .md\:w-major{width:calc(100% - 100% / var(--b))}
@@ -908,10 +917,13 @@ a{color:inherit}
 .lg\:cols-b{display:grid;grid-template-columns:minmax(0,3.302776fr) minmax(0,1fr)}
 .lg\:cols-b-rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.302776fr)}
 .lg\:cols-b1{display:grid;grid-template-columns:minmax(0,2.302776fr) minmax(0,1fr)}
+.lg\:cols-sidebar-end{display:grid;grid-template-columns:minmax(0,2.302776fr) minmax(0,1fr)}
 .lg\:cols-b1-rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.302776fr)}
+.lg\:cols-sidebar-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.302776fr)}
 .lg\:cols-b3{display:grid;grid-template-columns:minmax(0,2.302776fr) repeat(2,minmax(0,1fr))}
 .lg\:cols-3b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,0.302776fr)}
 .lg\:auto-fill{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--s-4-5)),1fr))}
+.lg\:cols-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--s-4-5)),1fr))}
 .lg\:w-full{width:100%}
 .lg\:w-auto{width:auto}
 .lg\:w-major{width:calc(100% - 100% / var(--b))}
